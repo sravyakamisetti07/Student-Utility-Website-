@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User values</title>
+</head>
+<body>
+    <script>
+        let cost=prompt("what the cost of food")
+        cost=Number(cost);
+        console.log(cost);
+
+        let tax=prompt("what the tax of food")
+        tax=Number(tax);
+        console.log(tax);
+
+        let ta=(cost*tax)/100;
+        
+        let bill=ta + cost;
+        alert("AMOUNT TO PAY: " +bill)
+        console.log(bill)
+    </script>    
+</body>
+</html>

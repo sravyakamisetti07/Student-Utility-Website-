@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+html { 
+    overscroll-behavior: none; 
+}
+
+body{
+  background: linear-gradient(to right, #0b3c5d, #1e5f8a);
+  min-height:100vh;
+  color:white;
+  transition:0.4s;
+}
+
+body.dark{ 
+    background:#0f172a; 
+}
+
+.navbar{
+  width:100%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.navbar a:hover{ color:#ffb74d; }
+
+.mainContent{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:60px 20px;
+  width:100%;
+  max-width:600px;
+  margin:auto;
+  text-align:center;
+}
+
+.mainContent h1{ 
+    margin-bottom:20px; 
+    font-size:36px; 
+    font-weight:700; 
+}
+
+input, select, button{
+  padding:10px;
+  margin:5px 0;
+  border:none;
+  border-radius:6px;
+  outline:none;
+  font-size:14px;
+  width:100%;
+}
+
+button{
+  background:#4CAF50;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{ 
+    background:#43a047; 
+}
+
+ul{
+  list-style:none;
+  padding:0;
+  width:100%;
+  margin-top:20px;
+}
+
+li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 10px;
+  border-radius:5px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom:8px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+li:hover{ 
+    background: rgba(255,255,255,0.2); 
+}
+body.dark li{ 
+    background: rgba(255,255,255,0.05); 
+}
+body.dark li:hover{ 
+    background: rgba(255,255,255,0.12); 
+}
+
+button.expenseDelete{
+  background:#e53935;
+  color:white;
+  border:none;
+  padding:2px 6px;
+  font-size:12px;
+  border-radius:3px;
+  cursor:pointer;
+  margin-left:10px;
+}
+
+button.expenseDelete:hover{ 
+    background:#c62828; 
+}
+
+.popup{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#4CAF50;
+  color:white;
+  padding:12px 22px;
+  border-radius:8px;
+  display:none;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="todolist.html">To-Do</a>
+  <a href="expensetracker.html">Expense Tracker</a>
+  <a href="gpacalculator.html">GPA Calculator</a>
+  <a href="studytimer.html">Study Timer</a>
+</div>
+
+<div class="mainContent">
+  <h1>Expense Tracker</h1>
+
+  <input id="expenseName" placeholder="Expense name">
+  <input id="amount" type="number" placeholder="Amount">
+  <select id="month">
+    <option>---Choose Month---</option>
+    <option>January</option><option>February</option><option>March</option>
+    <option>April</option><option>May</option><option>June</option>
+    <option>July</option><option>August</option><option>September</option>
+    <option>October</option><option>November</option><option>December</option>
+  </select>
+  <button id="addExpenseBtn">Add</button>
+
+  <h3>Total ₹ <span id="totalExpense">0</span></h3>
+
+  <ul id="expenseList"></ul>
+</div>
+
+<div id="popupMsg" class="popup"></div>
+
+<script>
+let total = 0;
+const monthlyData = {
+  January:0, February:0, March:0, April:0, May:0, June:0,
+  July:0, August:0, September:0, October:0, November:0, December:0
+};
+
+function showPopup(msg){
+  const popup = document.getElementById("popupMsg");
+  popup.innerText = msg;
+  popup.style.display = "block";
+  setTimeout(function(){ popup.style.display = "none"; }, 2000);
+}
+
+document.getElementById("addExpenseBtn").onclick = function() {
+  const name = document.getElementById("expenseName").value.trim();
+  const amount = parseInt(document.getElementById("amount").value);
+  const month = document.getElementById("month").value;
+
+  if(!name || isNaN(amount) || month === "---Choose Month---") {
+    alert("Enter valid details");
+    return;
+  }
+
+  total += amount;
+  monthlyData[month] += amount;
+  document.getElementById("totalExpense").innerText = total;
+
+  const li = document.createElement("li");
+
+  const textSpan = document.createElement("span");
+  textSpan.textContent = name + " (" + month + ") - ₹" + amount;
+  li.appendChild(textSpan);
+
+  const delBtn = document.createElement("button");
+  delBtn.textContent = "x";
+  delBtn.className = "expenseDelete";
+  li.appendChild(delBtn);
+
+  document.getElementById("expenseList").appendChild(li);
+
+  document.getElementById("expenseName").value = "";
+  document.getElementById("amount").value = "";
+  document.getElementById("month").value = "---Choose Month---";
+
+  showPopup("Expense added");
+};
+
+document.getElementById("expenseList").onclick = function(e){
+  if(e.target.className === "expenseDelete"){
+    const li = e.target.parentNode;
+    const text = li.firstChild.textContent; 
+    const parts = text.split(" - ₹");       
+    const amount = parseInt(parts[1]);
+    const month = parts[0].split("(")[1].replace(")","");
+
+    monthlyData[month] -= amount;
+    total -= amount;
+    document.getElementById("totalExpense").innerText = total;
+
+    li.parentNode.removeChild(li);
+    showPopup("Expense deleted");
+  }
+};
+</script>
+
+</body>
+</html>

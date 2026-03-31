@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Engine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+html {
+    background: linear-gradient(to right, #0b3c5d, #1e5f8a);
+    overscroll-behavior: none;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(to right, #0b3c5d, #1e5f8a);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.logo {
+    width: 320px;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 3px;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 5px 0;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.tagline {
+    color: #cfd8dc;
+    margin: 0;
+    font-size: 16px;
+}
+
+.desc {
+    max-width: 700px;
+    margin: 30px auto 15px;
+    line-height: 1.6;
+    color: #cfd8dc;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 16px;
+    background: orange;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ff9900;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    gap: 40px;
+}
+
+.feature:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.feature-text {
+    max-width: 400px;
+}
+
+.feature-text h2 {
+    margin-bottom: 10px;
+    color: #ffb74d;
+}
+
+.feature-text p {
+    color: #e0e0e0;
+}
+
+.feature img {
+    width: 140px;
+    height: auto;
+    border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="Study Engine Logo" class="logo">
+
+    <h1>Study Engine</h1>
+    <div class="tagline">Organized Learning, Simplified</div>
+
+    <div class="desc">
+        Study Engine is a smart student utility platform designed to simplify academic life.
+        Manage tasks, track expenses, stay focused, and calculate grades—all in one place.
+    </div>
+    <a href="login.html" class="btn">Explore</a>
+</header>
+
+
+<div class="feature">
+    <div class="feature-text">
+        <h2>To-Do List</h2>
+        <p>Organize your daily tasks and keep track of assignments efficiently.</p>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+</div>
+
+<div class="feature">
+    <div class="feature-text">
+        <h2>Expense Tracker</h2>
+        <p>Track your spending and manage your finances easily.</p>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png">
+</div>
+
+<div class="feature">
+    <div class="feature-text">
+        <h2>Study Timer</h2>
+        <p>Boost your focus using structured study sessions and timers.</p>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png">
+</div>
+
+<div class="feature">
+    <div class="feature-text">
+        <h2>GPA Calculator</h2>
+        <p>Calculate and monitor your academic performance with ease.</p>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+</div>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+html { 
+  overscroll-behavior: none; 
+}
+body{
+  background: linear-gradient(to right, #0b3c5d, #1e5f8a);
+  color:white;
+  transition:0.4s;
+}
+.toggle-container{
+  position:absolute;
+  top:20px;
+  right:30px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:500;
+  font-size:14px;
+}
+.switch{
+  position:relative;
+  display:inline-block;
+  width:50px;
+  height:25px;
+}
+.switch input{ opacity:0; width:0; height:0; }
+.slider{
+  position:absolute;
+  cursor:pointer;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:#ccc;
+  border-radius:25px;
+  transition:0.4s;
+}
+.slider:before{
+  position:absolute;
+  content:"";
+  height:18px;
+  width:18px;
+  left:4px;
+  bottom:3.5px;
+  background:white;
+  border-radius:50%;
+  transition:0.4s;
+}
+input:checked + .slider{ background:#2196F3; }
+input:checked + .slider:before{ transform:translateX(24px); }
+.header{
+  text-align:center;
+  padding-top:60px;
+}
+.header h1{ font-size:40px; font-weight:700; }
+.header p{ margin-top:10px; font-size:18px; opacity:0.9; }
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  padding:40px;
+  max-width:1000px;
+  margin:auto;
+}
+.card{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:rgba(255,255,255,0.15);
+  padding:50px;
+  border-radius:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+  backdrop-filter:blur(12px);
+  font-size:22px;
+  font-weight:500;
+  color:white;
+  text-decoration:none;
+}
+.card:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,0.25);
+}
+</style>
+</head>
+<body>
+<div class="toggle-container">
+  <span>Theme</span>
+  <label class="switch">
+    <input type="checkbox" onclick="toggleTheme()">
+    <span class="slider"></span>
+  </label>
+</div>
+<div class="header">
+  <h1>🎓 Study Engine</h1>
+  <p>Your productivity dashboard</p>
+</div>
+<div class="cards">
+  <a href="todolist.html" class="card">📋 To-Do List</a>
+  <a href="expensetracker.html" class="card">💰 Expense Tracker</a>
+  <a href="gpacalculator.html" class="card">🎓 GPA Calculator</a>
+  <a href="studytimer.html" class="card">⏱ Study Timer</a>
+</div>
+<script>
+function toggleTheme(){
+  let body = document.body;
+  if(body.style.backgroundColor === "rgb(15, 23, 42)" || body.style.backgroundColor === "rgba(15, 23, 42, 1)"){
+    body.style.background = "linear-gradient(to right, #0b3c5d, #1e5f8a)";
+    body.style.color = "white";
+    let cards = document.querySelectorAll(".card");
+    cards.forEach(card => {
+      card.style.background = "rgba(255,255,255,0.15)";
+      card.style.color = "white";
+    });
+  } else {
+    body.style.background = "#0f172a";
+    body.style.color = "white";
+    let cards = document.querySelectorAll(".card");
+    cards.forEach(card => {
+      card.style.background = "rgba(255,255,255,0.05)";
+      card.style.color = "white";
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGPA Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body{
+  background: linear-gradient(to right, #0b3c5d, #1e5f8a);
+  min-height:100vh;
+  color:white;
+  transition:0.4s;
+}
+
+body.dark{
+  background:#0f172a;
+}
+
+.navbar{
+  width:100%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.navbar a:hover{
+  color:#ffb74d;
+}
+
+.mainContent{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:60px 20px;
+  width:100%;
+  max-width:600px;
+  margin:auto;
+  text-align:center;
+}
+
+.mainContent h1{
+  margin-bottom:20px;
+  font-size:36px;
+  font-weight:700;
+}
+
+input, button{
+  padding:10px;
+  margin:5px 0;
+  border:none;
+  border-radius:6px;
+  outline:none;
+  font-size:14px;
+  width:100%;
+}
+
+button{
+  background:#4CAF50;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{ background:#43a047; }
+
+.row{
+  margin-bottom:10px;
+}
+
+.result{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:600;
+}
+
+.popup{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#4CAF50;
+  color:white;
+  padding:12px 22px;
+  border-radius:8px;
+  display:none;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="todolist.html">To-Do</a>
+  <a href="expensetracker.html">Expense Tracker</a>
+  <a href="cgpacalculator.html">GPA Calculator</a>
+  <a href="studytimer.html">Study Timer</a>
+</div>
+
+<div class="mainContent">
+  <h1>GPA Calculator</h1>
+
+  <input type="number" id="numSubjects" placeholder="Number of Subjects">
+  <button onclick="createSubjects()">Enter</button>
+
+  <div id="subjects"></div>
+
+  <button onclick="calculateGPA()">Calculate GPA</button>
+
+  <div class="result" id="result">GPA: --</div>
+</div>
+
+<div id="popupMsg" class="popup"></div>
+
+<script>
+function createSubjects(){
+  const n = document.getElementById("numSubjects").value;
+  const container = document.getElementById("subjects");
+  container.innerHTML = "";
+  for(let i=1;i<=n;i++){
+    const row = document.createElement("div");
+    row.className = "row";
+    const input = document.createElement("input");
+    input.type = "number";
+    input.placeholder = "Enter Marks for Subject " + i;
+    input.className = "marks";
+    row.appendChild(input);
+    container.appendChild(row);
+  }
+}
+
+function calculateGPA(){
+  const marks = document.getElementsByClassName("marks");
+  let total = 0;
+  if(marks.length === 0){
+    alert("Enter number of subjects first");
+    return;
+  }
+  for(let i=0;i<marks.length;i++){
+    total += Number(marks[i].value);
+  }
+  const avg = total / marks.length;
+  document.getElementById("result").innerText = "GPA: " + avg.toFixed(2);
+}
+</script>
+
+</body>
+</html>
